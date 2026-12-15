@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "start:prod": "prisma migrate deploy && node prisma/seed.js && node src/server.js",
     "db:test": "node src/utils/testDbConnection.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

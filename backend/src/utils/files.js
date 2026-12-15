@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const UPLOAD_ROOT = path.join(__dirname, '..', '..', 'uploads');
+const { UPLOAD_ROOT } = require('../config/paths');
 
 // Hapus file hasil upload multer (array objek file) tanpa melempar error
 exports.removeFiles = (files) => {

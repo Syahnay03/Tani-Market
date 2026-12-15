@@ -8,8 +8,13 @@ const rateLimit = require('express-rate-limit');
 const env = require('./config/env');
 const prisma = require('./config/database');
 const routes = require('./routes');
+const { UPLOAD_ROOT } = require('./config/paths');
 
 const app = express();
+
+// Di belakang proxy hosting (Railway/Render): agar IP asli & HTTPS terbaca benar,
+// dan rate limit tidak menganggap semua pengunjung satu IP.
+app.set('trust proxy', 1);
 
 app.use(
   helmet({
@@ -51,7 +56,7 @@ app.use(express.urlencoded({ extended: true }));
 if (env.nodeEnv === 'development') app.use(morgan('dev'));
 
 // File statis: unggahan dan frontend
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
+app.use('/uploads', express.static(UPLOAD_ROOT));
 app.use(express.static(path.join(__dirname, '..', '..', 'frontend')));
 app.get('/', (req, res) => res.redirect('/pages/index.html'));
 
@@ -70,7 +75,7 @@ app.get('/api/health', async (req, res) => {
       success: false,
       app: 'TaniConnect API',
       database: 'disconnected',
-      message: 'Tidak dapat terhubung ke MySQL. Pastikan MySQL di XAMPP sudah Start.',
+      message: 'Tidak dapat terhubung ke database MySQL.',
     });
   }
 });

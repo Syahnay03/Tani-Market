@@ -7,7 +7,8 @@ const { removeFiles } = require('./files');
 const { sniff } = require('./upload');
 
 // Gambar QRIS toko bersifat publik (pembeli perlu memindainya), jadi disimpan di /uploads/qris
-const QRIS_DIR = path.join(__dirname, '..', '..', 'uploads', 'qris');
+const { UPLOAD_ROOT } = require('../config/paths');
+const QRIS_DIR = path.join(UPLOAD_ROOT, 'qris');
 fs.mkdirSync(QRIS_DIR, { recursive: true });
 
 const MIME_EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };

@@ -5,7 +5,9 @@ const multer = require('multer');
 const AppError = require('./appError');
 const { removeFiles } = require('./files');
 
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads', 'products');
+const { UPLOAD_ROOT } = require('../config/paths');
+
+const UPLOAD_DIR = path.join(UPLOAD_ROOT, 'products');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const MIME_EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };

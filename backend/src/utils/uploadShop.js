@@ -6,7 +6,8 @@ const AppError = require('./appError');
 const { removeFiles } = require('./files');
 const { sniff } = require('./upload');
 
-const SHOP_DIR = path.join(__dirname, '..', '..', 'uploads', 'shops');
+const { UPLOAD_ROOT } = require('../config/paths');
+const SHOP_DIR = path.join(UPLOAD_ROOT, 'shops');
 fs.mkdirSync(SHOP_DIR, { recursive: true });
 
 const MIME_EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };

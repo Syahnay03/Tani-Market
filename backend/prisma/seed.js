@@ -40,47 +40,64 @@ async function main() {
     await prisma.siteSetting.upsert({ where: { key }, update: {}, create: { key, value } });
   }
 
-  await createUser({
-    name: 'Administrator',
-    email: 'admin@taniconnect.test',
-    password: 'Admin123!',
-    role: 'ADMIN',
-    phone: '081200000001',
-  });
+  const isProd = process.env.NODE_ENV === 'production';
+  // Akun demo: bawaan aktif di lokal, nonaktif di produksi (kecuali SEED_DEMO=true)
+  const seedDemo = process.env.SEED_DEMO ? process.env.SEED_DEMO === 'true' : !isProd;
+  const adminEmail = process.env.ADMIN_EMAIL || 'admin@taniconnect.test';
+  // Di produksi password admin WAJIB dari environment, tidak ada password bawaan
+  const adminPassword = process.env.ADMIN_PASSWORD || (isProd ? null : 'Admin123!');
 
-  const farmer = await createUser({
-    name: 'Pak Budi Santoso',
-    email: 'petani@taniconnect.test',
-    password: 'Petani123!',
-    role: 'FARMER',
-    phone: '081200000002',
-  });
-  await prisma.farmerProfile.upsert({
-    where: { userId: farmer.id },
-    update: {},
-    create: {
-      userId: farmer.id,
-      farmName: 'Kebun Sayur Berastagi',
-      description: 'Petani sayuran dataran tinggi, hasil panen segar setiap hari.',
-      city: 'Karo',
-      province: 'Sumatera Utara',
-      verificationStatus: 'APPROVED',
-      verifiedAt: new Date(),
-    },
-  });
+  if (adminPassword) {
+    await createUser({
+      name: 'Administrator',
+      email: adminEmail,
+      password: adminPassword,
+      role: 'ADMIN',
+      phone: '081200000001',
+    });
+  } else {
+    console.warn('[SEED] ADMIN_PASSWORD belum diisi: akun admin TIDAK dibuat.');
+  }
 
-  await createUser({
-    name: 'Siti Rahmawati',
-    email: 'pembeli@taniconnect.test',
-    password: 'Pembeli123!',
-    role: 'BUYER',
-    phone: '081200000003',
-  });
+  if (seedDemo) {
+    const farmer = await createUser({
+      name: 'Pak Budi Santoso',
+      email: 'petani@taniconnect.test',
+      password: 'Petani123!',
+      role: 'FARMER',
+      phone: '081200000002',
+    });
+    await prisma.farmerProfile.upsert({
+      where: { userId: farmer.id },
+      update: {},
+      create: {
+        userId: farmer.id,
+        farmName: 'Kebun Sayur Berastagi',
+        description: 'Petani sayuran dataran tinggi, hasil panen segar setiap hari.',
+        city: 'Karo',
+        province: 'Sumatera Utara',
+        verificationStatus: 'APPROVED',
+        verifiedAt: new Date(),
+      },
+    });
+
+    await createUser({
+      name: 'Siti Rahmawati',
+      email: 'pembeli@taniconnect.test',
+      password: 'Pembeli123!',
+      role: 'BUYER',
+      phone: '081200000003',
+    });
+  }
 
   console.log('Seed selesai.');
-  console.log('Admin   : admin@taniconnect.test   / Admin123!');
-  console.log('Petani  : petani@taniconnect.test  / Petani123!');
-  console.log('Pembeli : pembeli@taniconnect.test / Pembeli123!');
+  if (!isProd) {
+    console.log(`Admin   : ${adminEmail} / ${adminPassword}`);
+    if (seedDemo) {
+      console.log('Petani  : petani@taniconnect.test  / Petani123!');
+      console.log('Pembeli : pembeli@taniconnect.test / Pembeli123!');
+    }
+  }
 }
 
 main()

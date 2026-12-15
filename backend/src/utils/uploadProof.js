@@ -8,7 +8,8 @@ const { sniff } = require('./upload');
 
 // Bukti pembayaran disimpan di luar folder publik /uploads dan hanya
 // dapat diambil lewat endpoint yang terautentikasi.
-const PROOF_DIR = path.join(__dirname, '..', '..', 'storage', 'payments');
+const { STORAGE_ROOT } = require('../config/paths');
+const PROOF_DIR = path.join(STORAGE_ROOT, 'payments');
 fs.mkdirSync(PROOF_DIR, { recursive: true });
 
 const MIME_EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };

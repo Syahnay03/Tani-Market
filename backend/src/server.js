@@ -15,16 +15,16 @@ async function runExpiryJob() {
 async function start() {
   try {
     await prisma.$connect();
-    console.log('[DB] Terhubung ke MySQL (db_taniconnect)');
+    console.log('[DB] Terhubung ke MySQL');
   } catch (err) {
     console.error('[DB] Gagal terhubung ke MySQL:', err.message);
-    console.error('     Pastikan MySQL di XAMPP sudah Start dan DATABASE_URL di .env benar.');
+    console.error('     Pastikan MySQL berjalan dan DATABASE_URL benar.');
     process.exit(1);
   }
 
   const server = app.listen(env.port, () => {
-    console.log(`[SERVER] TaniConnect berjalan di http://localhost:${env.port}`);
-    console.log(`[SERVER] Cek: http://localhost:${env.port}/api/health`);
+    console.log(`[SERVER] TaniConnect berjalan di port ${env.port}`);
+    console.log(`[SERVER] Cek: /api/health`);
   });
 
   // Pembatalan otomatis pesanan yang melewati batas waktu pembayaran
