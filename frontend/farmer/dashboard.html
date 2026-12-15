@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/images/tanimarket.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/assets/css/style.css" rel="stylesheet">
+<link href="/assets/css/seller.css" rel="stylesheet">
+<title>Beranda - TaniMarket Seller Center</title>
+</head>
+<body class="guard" data-role="FARMER">
+<div class="dash">
+  <aside class="dash-side seller-side">
+    <a href="/farmer/dashboard.html" class="tc-brand d-block mb-1"><img src="/assets/images/tanimarket.png" alt="" class="tc-logo">Tani<span>Market</span></a>
+    <div class="seller-label">Seller Center</div>
+    <nav class="seller-nav">
+      <a href="/farmer/dashboard.html" class="nav-item active">Beranda</a>
+
+      <details class="nav-group" open>
+        <summary>Pesanan</summary>
+        <a href="/farmer/orders.html" id="navOrders" class="nav-item">Pesanan Saya</a>
+        <a href="/farmer/orders.html?tab=processing" id="navShip" class="nav-item">Pengiriman</a>
+      </details>
+
+      <details class="nav-group" open>
+        <summary>Produk</summary>
+        <a href="/farmer/products.html" id="navList" class="nav-item">Produk Saya</a>
+        <a href="/farmer/product-form.html" id="navAdd" class="nav-item">Tambah Produk</a>
+        <a href="/farmer/inventory.html" class="nav-item">Inventaris &amp; Stok</a>
+      </details>
+
+      <details class="nav-group" open>
+        <summary>Keuangan</summary>
+        <a href="/farmer/earnings.html" class="nav-item">Penghasilan Saya</a>
+        <a href="/farmer/reports.html" class="nav-item">Laporan Penjualan</a>
+      </details>
+
+      <details class="nav-group" open>
+        <summary>Toko</summary>
+        <a href="/farmer/profile.html" class="nav-item">Profil Toko</a>
+      </details>
+    </nav>
+  </aside>
+
+  <div class="seller-wrap">
+    <header class="seller-top">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <strong class="text-tc" id="farmName"></strong>
+        <span id="verifBadge" class="badge bg-secondary"></span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="small text-muted d-none d-md-inline">Halo, <strong id="userName"></strong></span>
+        <button type="button" id="logoutBtn" class="btn btn-sm btn-outline-tc">Keluar</button>
+      </div>
+    </header>
+    <main class="seller-content">
+      <div id="alertBox" class="alert d-none" role="alert"></div>
+      <div id="verifBanner" class="alert d-none" role="alert"></div>
+
+      <h5 class="text-tc mb-3">Yang perlu Anda lakukan</h5>
+      <div class="row g-3 mb-4" id="todoRow"></div>
+
+      <h5 class="text-tc mb-3">Ringkasan Penjualan</h5>
+      <div class="row g-3 mb-4" id="salesRow"></div>
+
+      <div class="panel mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="text-tc mb-0">Penjualan harian</h6>
+          <select id="days" class="form-select form-select-sm" style="width:auto">
+            <option value="7">7 hari</option>
+            <option value="30" selected>30 hari</option>
+            <option value="90">90 hari</option>
+          </select>
+        </div>
+        <div class="chart-box"><canvas id="salesChart"></canvas></div>
+      </div>
+
+      <h5 class="text-tc mb-3">Ringkasan Produk</h5>
+      <div class="row g-3 mb-4" id="statRow"></div>
+
+      <div class="panel">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="text-tc mb-0">Aktivitas stok terbaru</h6>
+          <a href="/farmer/inventory.html" class="small">Lihat semua</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>Waktu</th><th>Produk</th><th>Jenis</th><th>Perubahan</th></tr></thead>
+            <tbody id="logRows"></tbody>
+          </table>
+        </div>
+      </div>
+      
+    </main>
+  </div>
+</div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="/assets/js/analytics.js"></script>
+<script src="/assets/js/farmer-dashboard.js"></script>
+</body>
+</html>

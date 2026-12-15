@@ -1,0 +1,31 @@
+// Uji manual peta: npm i -D jsdom && node tests/leaflet-smoke.manual.js
+const { JSDOM } = require('jsdom'); const fs = require('fs'); const assert = require('assert');
+const FE=require('path').join(__dirname,'..','..','frontend','assets')+'/';
+const dom = new JSDOM('<body><div id="root"></div></body>', { runScripts: 'dangerously', url: 'http://localhost:5000/', pretendToBeVisual: true });
+const w = dom.window; const calls=[];
+w.fetch = async (url) => { calls.push(url);
+  const u = new URL(url);
+  const data = u.pathname==='/search' ? [{lat:'3.5900',lon:'98.6700',display_name:'Jl. Gatot Subroto, Medan'}] : {display_name:'x', address:{road:'Jl. Gatot Subroto',county:'Kota Medan',state:'Sumatera Utara',postcode:'20112'}};
+  return { ok:true, json: async()=>data }; };
+const load=(code)=>{const e=w.document.createElement('script'); e.textContent=code; w.document.body.appendChild(e);};
+load(fs.readFileSync(FE+'js/api.js','utf8')); load(fs.readFileSync(FE+'js/ui.js','utf8'));
+load(fs.readFileSync(FE+'vendor/leaflet/leaflet.js','utf8'));
+load(fs.readFileSync(FE+'js/maps.js','utf8'));
+load(`window.picks=[]; window.pk = TCMaps.createPicker({ onPick: r => window.picks.push(r) }); document.getElementById('root').appendChild(window.pk.el);`);
+(async()=>{
+  await new Promise(r=>setTimeout(r,50));
+  const d=w.document;
+  assert.ok(d.querySelector('.leaflet-container'), 'peta Leaflet dibuat');
+  assert.ok(!d.querySelector('.map-picker button[disabled]'), 'tombol lokasi aktif');
+  d.querySelector('.map-picker input').value='gatot subroto';
+  d.querySelectorAll('.map-picker button')[0].click();
+  await new Promise(r=>setTimeout(r,200));
+  assert.ok(calls.some(u=>u.includes('/search?')&&u.includes('countrycodes=id')), 'pencarian Nominatim dipanggil');
+  const item=d.querySelector('.map-results button'); assert.ok(item,'hasil pencarian tampil');
+  item.click(); await new Promise(r=>setTimeout(r,1500));
+  assert.ok(d.querySelector('.leaflet-marker-icon'),'pin muncul');
+  const p=w.pk.getPoint(); assert.deepStrictEqual([p.lat,p.lng],[3.59,98.67]);
+  assert.ok(calls.some(u=>u.includes('/reverse?')),'reverse geocode dipanggil');
+  assert.strictEqual(w.picks.at(-1).address.city,'Kota Medan');
+  console.log('OK Leaflet: cari -> pilih -> pin + alamat otomatis', JSON.stringify(w.picks.at(-1)));
+})().catch(e=>{console.error('GAGAL',e);process.exit(1)});

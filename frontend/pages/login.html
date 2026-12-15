@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/images/tanimarket.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/assets/css/style.css" rel="stylesheet">
+<title>Masuk - TaniMarket</title>
+</head>
+<body>
+<nav class="tc-nav py-3">
+  <div class="container"><a href="/pages/index.html" class="tc-brand"><img src="/assets/images/tanimarket.png" alt="" class="tc-logo">Tani<span>Market</span></a></div>
+</nav>
+
+<main class="auth-wrap">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4">
+        <div class="auth-card">
+          <h4 class="text-tc mb-1">Masuk</h4>
+          <p class="text-muted small mb-4">Masuk ke akun TaniMarket Anda.</p>
+          <div id="alertBox" class="alert alert-danger d-none" role="alert"></div>
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" required autocomplete="email">
+            </div>
+            <div class="mb-4">
+              <label class="form-label" for="password">Password</label>
+              <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-tc w-100">Masuk</button>
+          </form>
+          <p class="text-center small mt-3 mb-0">Belum punya akun? <a href="/pages/register.html">Daftar</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+</body>
+</html>

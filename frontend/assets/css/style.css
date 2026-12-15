@@ -1,0 +1,82 @@
+:root {
+  --tc-primary: #14532d;
+  --tc-secondary: #16a34a;
+  --tc-bg: #f0fdf4;
+  --tc-accent: #f59e0b;
+  --tc-text: #1f2937;
+  --bs-body-font-family: 'Poppins', system-ui, sans-serif;
+  --bs-body-color: #1f2937;
+}
+
+body { font-family: 'Poppins', system-ui, sans-serif; color: var(--tc-text); background: var(--tc-bg); }
+body.guard { visibility: hidden; }
+
+.btn-tc { background: var(--tc-secondary); border-color: var(--tc-secondary); color: #fff; }
+.btn-tc:hover, .btn-tc:focus { background: var(--tc-primary); border-color: var(--tc-primary); color: #fff; }
+.btn-outline-tc { border-color: var(--tc-secondary); color: var(--tc-secondary); }
+.btn-outline-tc:hover { background: var(--tc-secondary); color: #fff; }
+.text-tc { color: var(--tc-primary); }
+.bg-tc { background: var(--tc-primary); }
+.badge-accent { background: var(--tc-accent); color: #1f2937; }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--tc-secondary);
+  box-shadow: 0 0 0 .2rem rgba(22, 163, 74, .2);
+}
+
+/* Navbar publik */
+.tc-nav { background: #fff; border-bottom: 1px solid #dcfce7; }
+.tc-brand { font-weight: 700; color: var(--tc-primary); text-decoration: none; font-size: 1.25rem; }
+.tc-brand span { color: var(--tc-secondary); }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--tc-primary), var(--tc-secondary)); color: #fff; padding: 5rem 0; }
+.hero h1 { font-weight: 700; }
+
+/* Halaman autentikasi */
+.auth-wrap { min-height: calc(100vh - 66px); display: flex; align-items: center; padding: 2rem 0; }
+.auth-card { background: #fff; border-radius: 12px; border: 1px solid #dcfce7; padding: 2rem; box-shadow: 0 4px 16px rgba(20, 83, 45, .08); }
+
+/* Dashboard */
+.dash { display: flex; min-height: 100vh; }
+.dash-side { width: 240px; background: var(--tc-primary); color: #fff; padding: 1.5rem 1rem; display: flex; flex-direction: column; }
+.dash-side .tc-brand { color: #fff; }
+.dash-side .tc-brand span { color: var(--tc-accent); }
+.dash-side a.nav-item, .dash-side button.nav-item {
+  display: block; width: 100%; text-align: left; color: #dcfce7; padding: .6rem .8rem;
+  border-radius: 8px; text-decoration: none; background: none; border: 0; font: inherit;
+}
+.dash-side a.nav-item.active, .dash-side .nav-item:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.dash-main { flex: 1; padding: 2rem; }
+.panel { background: #fff; border: 1px solid #dcfce7; border-radius: 12px; padding: 1.5rem; }
+
+@media (max-width: 768px) {
+  .dash { flex-direction: column; }
+  .dash-side { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; padding: .75rem 1rem; }
+  .dash-main { padding: 1rem; }
+}
+
+/* Brand: logo + nama */
+.tc-brand { white-space: nowrap; }
+.tc-logo { height: 34px; width: auto; max-width: 120px; object-fit: contain; vertical-align: middle; margin-right: .5rem; }
+
+/* Grafik */
+.chart-box { position: relative; height: 280px; }
+
+/* Notifikasi */
+.notif-btn { position: relative; background: none; border: 1px solid #bbf7d0; border-radius: 8px; padding: .25rem .55rem; font-size: 1.05rem; line-height: 1; }
+.notif-btn:hover { background: #f0fdf4; }
+.notif-count {
+  position: absolute; top: -8px; right: -8px; min-width: 18px; height: 18px; padding: 0 4px;
+  background: #dc2626; color: #fff; border-radius: 999px; font-size: .65rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.notif-nav .notif-count { position: static; display: inline-flex; margin-left: .5rem; vertical-align: middle; }
+.notif-panel {
+  position: fixed; top: 64px; right: 16px; width: 340px; max-width: calc(100vw - 32px); max-height: 70vh; overflow-y: auto;
+  background: #fff; border: 1px solid #dcfce7; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); z-index: 1000;
+}
+.notif-head { display: flex; justify-content: space-between; align-items: center; padding: .6rem .9rem; border-bottom: 1px solid #dcfce7; font-weight: 600; }
+.notif-item { padding: .65rem .9rem; border-bottom: 1px solid #f3f4f6; cursor: pointer; font-size: .88rem; }
+.notif-item.unread { background: #f0fdf4; }
+.notif-item .t { font-weight: 600; }
