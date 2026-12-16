@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { UPLOAD_ROOT } = require('../config/paths');
+const { UPLOAD_ROOT } = require('../config/paths'); // sama dengan folder yang dipakai multer & express.static (mendukung DATA_DIR)
 
 // Hapus file hasil upload multer (array objek file) tanpa melempar error
 exports.removeFiles = (files) => {
